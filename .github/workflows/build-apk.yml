@@ -17,13 +17,18 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configurar Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
-      - name: Gerar Gradle Wrapper e compilar APK
+      - name: Aceitar licenças do Android SDK
         run: |
-          gradle wrapper --gradle-version 8.7
-          ./gradlew assembleDebug
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+
+      - name: Compilar APK
+        run: gradle assembleDebug
 
       - name: Disponibilizar APK para Download
         uses: actions/upload-artifact@v4
