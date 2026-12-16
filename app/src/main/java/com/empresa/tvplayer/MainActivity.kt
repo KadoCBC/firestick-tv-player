@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
     private var slideDurationMs = 10_000L
 
     // Altere para a URL do seu deploy na Vercel ou servidor interno
-    private val defaultServerUrl = "https://SEU-PROJETO.vercel.app"
+    private val defaultServerUrl = "https://tv-signage-server.vercel.app/"
 
     private val syncRunnable = object : Runnable {
         override fun run() {
